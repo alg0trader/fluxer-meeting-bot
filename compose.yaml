@@ -1,0 +1,39 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WHISPER_URL: http://whisper:8000
+      DATA_DIR: /data
+    volumes:
+      - bot-data:/data
+    depends_on:
+      whisper:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  # Speech-to-text, on this machine. No ports are published.
+  whisper:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    restart: unless-stopped
+    environment:
+      WHISPER__COMPUTE_TYPE: int8
+      STT_MODEL_TTL: "600" # unload the model after 10 idle minutes
+      ENABLE_UI: "false"
+      LOG_LEVEL: warning
+    volumes:
+      - whisper-models:/home/ubuntu/.cache/huggingface/hub
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+
+volumes:
+  bot-data:
+  whisper-models:

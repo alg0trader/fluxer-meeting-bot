@@ -1,0 +1,19 @@
+{
+  "name": "fluxer-meeting-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Transcribes Fluxer voice channels and posts AI meeting notes",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fluxerjs/core": "3.5.0",
+    "@fluxerjs/voice": "3.5.0",
+    "@livekit/rtc-node": "^0.13.24"
+  }
+}
